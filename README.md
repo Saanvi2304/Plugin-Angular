@@ -252,4 +252,4 @@ export class App {
 }
 ```
 
----
+---"# Plugin-Angular" 
