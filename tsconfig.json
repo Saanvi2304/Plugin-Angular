@@ -5,7 +5,8 @@
   "compilerOptions": {
     "paths": {
       "chatbot-plugin": [
-        "./dist/chatbot-plugin"
+        "./dist/chatbot-plugin",
+        "./projects/chatbot-plugin/src/public-api.ts"
       ]
     },
     "strict": true,
