@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": false
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -71,6 +72,32 @@
         },
         "test": {
           "builder": "@angular/build:unit-test"
+        }
+      }
+    },
+    "chatbot-plugin": {
+      "projectType": "library",
+      "root": "projects/chatbot-plugin",
+      "sourceRoot": "projects/chatbot-plugin/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/chatbot-plugin/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/chatbot-plugin/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/chatbot-plugin/tsconfig.spec.json"
+          }
         }
       }
     }
